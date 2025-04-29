@@ -1,1 +1,1 @@
-* TBD
+* [2025-04-30](https://github.com/niznik-dev/predicting-zygosity/wiki/2025%E2%80%9004%E2%80%9030%E2%80%90SM)
