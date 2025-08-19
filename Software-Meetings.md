@@ -1,4 +1,4 @@
-* [2025-08-20](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9006%E2%80%9020%E2%80%90SM)
+* [2025-08-20](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9008%E2%80%9020%E2%80%90SM)
 * [2025-08-13](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9008%E2%80%9013%E2%80%90SM)
 * [2025-06-23](https://github.com/niznik-dev/predicting-zygosity/wiki/2025%E2%80%9006%E2%80%9023%E2%80%90SM)
 * [2025-06-18](https://github.com/niznik-dev/predicting-zygosity/wiki/2025%E2%80%9006%E2%80%9018%E2%80%90SM)
