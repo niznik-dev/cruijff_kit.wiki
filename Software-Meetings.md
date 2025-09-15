@@ -1,3 +1,4 @@
+* [2025-09-16](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9009%E2%80%9016%E2%80%90SM)
 * [2025-09-09](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9009%E2%80%9009%E2%80%90SM)
 * [2025-09-02](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9009%E2%80%9002%E2%80%90SM)
 * [2025-08-27](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9008%E2%80%9027%E2%80%90SM)
