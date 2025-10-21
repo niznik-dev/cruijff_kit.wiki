@@ -176,12 +176,12 @@ The key is to create a **layered documentation structure** where:
 
 ### Why This Approach?
 
-✅ **Model-agnostic base**: Standard markdown + YAML works everywhere
-✅ **No vendor lock-in**: Core docs aren't Claude-specific
-✅ **Air-gap friendly**: Local agents can read standard docs without web access
-✅ **Claude-enhanced**: Optional Claude.md provides tailored guidance
-✅ **Maintainable**: Single source of truth (don't duplicate docs)
-✅ **Progressive enhancement**: Start simple, add agent-specific optimizations later
+✅ **Model-agnostic base**: Standard markdown + YAML works everywhere  
+✅ **No vendor lock-in**: Core docs aren't Claude-specific  
+✅ **Air-gap friendly**: Local agents can read standard docs without web access  
+✅ **Claude-enhanced**: Optional Claude.md provides tailored guidance  
+✅ **Maintainable**: Single source of truth (don't duplicate docs)  
+✅ **Progressive enhancement**: Start simple, add agent-specific optimizations later  
 
 ### Layer 1: Universal Agent-Friendly Documentation
 
