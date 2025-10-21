@@ -850,6 +850,7 @@ json
 - Some users work in air-gapped/secure environments (no web access)
 - Base documentation should work without external dependencies
 ---
+```
 
 ## Benefits Summary
 
