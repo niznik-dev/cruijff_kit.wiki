@@ -1,3 +1,5 @@
+* [2025-10-21](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9010%E2%80%9021%E2%80%90SM)
+* 2025-10-14 - None (coworking at PPH)
 * [2025-10-07](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9010%E2%80%9007%E2%80%90SM)
 * [2025-09-30](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9009%E2%80%9030%E2%80%90SM)
 * [2025-09-16](https://github.com/niznik-dev/cruijff-kit/wiki/2025%E2%80%9009%E2%80%9016%E2%80%90SM)
