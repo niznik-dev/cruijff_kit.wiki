@@ -1,9 +1,9 @@
-Brainstorming with @claude about how to re-imagine cruijff_kit for agents
+(Brainstorming with @claude about how to re-imagine cruijff_kit for agents)
 
 # Making cruijff_kit Agent-Friendly: Recommendations
 
-**Date:** 2025-10-21
-**Project:** cruijff_kit
+**Date:** 2025-10-21  
+**Project:** cruijff_kit  
 **Purpose:** Guide for making the repository work well with AI agents (Claude and others) while maintaining model-agnostic compatibility
 
 ---
@@ -298,31 +298,29 @@ Related Modules:
 [High-level purpose and design philosophy]
 
 ## Component Diagram
-```
 ┌─────────────────────────────────────────────────────────────┐
 │                        cruijff_kit                          │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  ┌──────────┐      ┌──────────┐      ┌─────────────┐      │
-│  │  Tasks   │──────│  Tools   │──────│  Custom     │      │
-│  │          │      │          │      │  Recipes    │      │
-│  │ • cap.   │      │ • setup_ │      │             │      │
-│  │ • synth  │      │   finetune│     │ • single    │      │
-│  │ • bits   │      │ • setup_ │      │ • distrib   │      │
-│  └────┬─────┘      │   inspect│      │ • val       │      │
-│       │            └────┬─────┘      └──────┬──────┘      │
-│       │                 │                    │             │
-│       └─────────────────┼────────────────────┘             │
-│                         │                                  │
-│                    ┌────▼─────┐                            │
-│                    │  Utils   │                            │
-│                    │          │                            │
-│                    │ • llm_   │                            │
-│                    │   utils  │                            │
-│                    │ • convert│                            │
-│                    └──────────┘                            │
+│  ┌──────────┐      ┌───────────┐      ┌─────────────┐       │
+│  │  Tasks   │──────│  Tools    │──────│  Custom     │       │
+│  │          │      │           │      │  Recipes    │       │
+│  │ • cap.   │      │ • setup_  │      │             │       │
+│  │ • synth  │      │   finetune│      │ • single    │       │
+│  │ • bits   │      │ • setup_  │      │ • distrib   │       │
+│  └────┬─────┘      │   inspect │      │ • val       │       │
+│       │            └────┬──────┘      └──────┬──────┘       │
+│       │                 │                   │               │
+│       └─────────────────┼───────────────────┘               │
+│                         │                                   │
+│                    ┌────▼─────┐                             │
+│                    │  Utils   │                             │
+│                    │          │                             │
+│                    │ • llm_   │                             │
+│                    │   utils  │                             │
+│                    │ • convert│                             │
+│                    └──────────┘                             │
 └─────────────────────────────────────────────────────────────┘
-```
 
 ## Data Flow
 1. Raw data preparation (task-specific)
@@ -863,36 +861,34 @@ Expected schema (for classification tasks):
 - Code assumes HPC/cluster environment (SLURM)
 - Some users work in air-gapped/secure environments (no web access)
 - Base documentation should work without external dependencies
-```
-
 ---
 
 ## Benefits Summary
 
 ### For Any Agent (Including Air-Gapped Models)
 
-✅ **Clear Architecture** - ARCHITECTURE.md provides system overview
-✅ **Structured Metadata** - YAML manifests are machine-parseable
-✅ **Comprehensive Reference** - CLI arguments, config schema documented
-✅ **Step-by-Step Workflows** - Task workflows provide clear guidance
-✅ **Self-Documenting Code** - Module and function docstrings
-✅ **No External Dependencies** - All docs are local markdown/YAML
+✅ **Clear Architecture** - ARCHITECTURE.md provides system overview  
+✅ **Structured Metadata** - YAML manifests are machine-parseable  
+✅ **Comprehensive Reference** - CLI arguments, config schema documented  
+✅ **Step-by-Step Workflows** - Task workflows provide clear guidance  
+✅ **Self-Documenting Code** - Module and function docstrings  
+✅ **No External Dependencies** - All docs are local markdown/YAML  
 
 ### Claude-Specific Advantages
 
-✅ **Quick Navigation** - Direct file links in Claude.md
-✅ **Workflow Shortcuts** - Pre-defined patterns for common tasks
-✅ **Edge Case Handling** - Known gotchas documented
-✅ **Context Prioritization** - Guidance on what to read first
-✅ **Troubleshooting** - Quick reference for common errors
+✅ **Quick Navigation** - Direct file links in Claude.md  
+✅ **Workflow Shortcuts** - Pre-defined patterns for common tasks  
+✅ **Edge Case Handling** - Known gotchas documented  
+✅ **Context Prioritization** - Guidance on what to read first  
+✅ **Troubleshooting** - Quick reference for common errors  
 
 ### For Your Team
 
-✅ **Single Source of Truth** - No duplicate documentation
-✅ **Maintainable** - Standard formats (markdown, YAML, docstrings)
-✅ **Onboarding** - New team members can read same docs
-✅ **Flexibility** - Works with current and future agent models
-✅ **No Lock-In** - Can switch agents without rewriting docs
+✅ **Single Source of Truth** - No duplicate documentation  
+✅ **Maintainable** - Standard formats (markdown, YAML, docstrings)  
+✅ **Onboarding** - New team members can read same docs  
+✅ **Flexibility** - Works with current and future agent models  
+✅ **No Lock-In** - Can switch agents without rewriting docs  
 
 ---
 
