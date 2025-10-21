@@ -370,21 +370,20 @@ Related Modules:
 ## Common Patterns
 
 ### Binary Classification Setup
-```bash
+bash
 python setup_finetune.py \\
     --model_name llama3.2 \\
     --task_type binary \\
     --train_file data.json \\
     --output_dir ./outputs
-```
 
 ### Multi-GPU Training
 [Example with distributed recipe]
 
 ## Argument Conflicts
 
-- Cannot use both `--conda_env` and `--venv`
-- `--distributed` requires `--nproc_per_node`
+- Cannot use both --conda_env and --venv
+- --distributed requires --nproc_per_node
 ```
 
 #### 4. Create Task Manifests
@@ -411,32 +410,22 @@ Create step-by-step guides:
 ## Steps
 
 ### 1. Prepare Data
-```bash
 # Commands
-```
 
 ### 2. Generate Configuration
-```bash
 # Commands
-```
 
 ### 3. Submit Job
-```bash
 # Commands
-```
 
 ### 4. Monitor Training
-```bash
 # Check logs, wandb, etc.
-```
 
 ### 5. Validate Results
-```bash
 # Evaluation commands
-```
 
 ## Expected Outputs
-- Model checkpoint: `path/to/checkpoint`
+- Model checkpoint: path/to/checkpoint
 - Metrics: accuracy > 0.85
 
 ## Troubleshooting
@@ -767,9 +756,9 @@ Follow the workflow in docs/workflows/custom-task-workflow.md:
 
 ### Custom Recipe Selection
 When users need to choose a recipe:
-- **Single GPU, basic**: `lora_finetune_single_device_v1.py`
-- **Multi-GPU/distributed**: `lora_finetune_distributed_v1.py` (requires --nproc_per_node)
-- **Single GPU with validation**: `lora_finetune_single_device_val.py` (tracks val loss during training)
+- **Single GPU, basic**: lora_finetune_single_device_v1.py
+- **Multi-GPU/distributed**: lora_finetune_distributed_v1.py (requires --nproc_per_node)
+- **Single GPU with validation**: lora_finetune_single_device_val.py (tracks val loss during training)
 
 Reference: [custom_recipes/](tools/torchtune/custom_recipes/)
 
@@ -807,9 +796,9 @@ Well-documented tasks for reference:
 - Check with utils/check_if_model_is_finetuned.py
 
 ### SLURM submission fails
-- Verify SLURM is accessible: `sinfo`
+- Verify SLURM is accessible: sinfo
 - Check partition names match cluster config
-- Validate script syntax with `sbatch --test-only`
+- Validate script syntax with sbatch --test-only
 
 ### CUDA out of memory
 - Reduce batch_size
@@ -846,9 +835,8 @@ When helping users modify code:
 - **Conversion**: Use utils/convert_json_to_parquet.py when needed
 
 Expected schema (for classification tasks):
-```json
+json
 {"text": "input text here", "label": 0}
-```
 
 ## Metrics & Evaluation
 
