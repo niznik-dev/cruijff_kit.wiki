@@ -37,9 +37,9 @@ The cruijff_kit codebase is well-structured with clear modular separation and go
 - Evaluating LLMs with multiple tasks and datasets
 - Automating infrastructure tasks like SLURM script generation and data preprocessing
 
-**Location:** `/scratch/gpfs/MSALGANIK/niznik/GitHub/cruijff_kit`
-**Language:** Python 3.13 (primary); YAML, SLURM bash scripts (supporting)
-**Package Management:** pip, conda, PyTorch
+**Location:** `/scratch/gpfs/MSALGANIK/niznik/GitHub/cruijff_kit`  
+**Language:** Python 3.13 (primary); YAML, SLURM bash scripts (supporting)  
+**Package Management:** pip, conda, PyTorch  
 
 ### Project Structure
 
