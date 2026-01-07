@@ -1,10 +1,10 @@
-[Home](https://github.com/niznik-dev/predicting-zygosity/wiki)
+[Home](https://github.com/niznik-dev/cruijff_kit/wiki)
 
-[Software Meetings](https://github.com/niznik-dev/predicting-zygosity/wiki/Software-Meetings)
+[Software Meetings](https://github.com/niznik-dev/cruijff_kit/wiki/Software-Meetings)
 
 [Release Process](https://github.com/niznik-dev/cruijff_kit/wiki/Release-Process)
 
-[Dependency Upgrade Checklist(s)](https://github.com/niznik-dev/predicting-zygosity/wiki/Dependency-Upgrade-Checklists)
+[Dependency Upgrade Checklists](https://github.com/niznik-dev/cruijff_kit/wiki/Dependency-Upgrade-Checklists)
 
 [Agent Friendly Recommendations](https://github.com/niznik-dev/cruijff_kit/wiki/Agent-Friendly-Recommendations)
 
