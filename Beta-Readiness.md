@@ -80,6 +80,70 @@ These would strengthen confidence but aren't blockers.
 | Fix bare `except:` in `heterogeneity_report.py` | Line 48 catches all exceptions and sets `auc = np.nan` silently |
 | Type hints consistency | Some functions have them, many don't; not a blocker but helps IDE support |
 
+## Draft CHANGELOG for v0.2.0
+
+Everything that shipped between v0.1.1 (2026-01-08) and now. 151 commits, ~25 PRs, 92 files changed (+12,842 / -1,597 lines). This section is a working draft — update as items land before release.
+
+### Added
+
+**Analysis & visualization**
+- analyze-experiment skill with inspect-viz integration, report generation, and per-sample risk plots (ROC, calibration, prediction histograms) (#274, #283, #287)
+- analyze-to-pdf skill for converting reports to PDF with `<details>` block expansion (#303)
+- Provenance metadata in analysis reports (#298)
+- Inspect view commands embedded in reports (#300)
+- Future directions as required analysis step
+
+**Metrics**
+- ECE, Brier Score, and AUC calibration metrics for risk_scorer (#285)
+- Risk calibration error (R-ECE) metric immune to Score.value reduction bug (#305)
+- Balanced accuracy and F1 score in summary_binary.py (#265)
+- Numeric risk scorer (#330)
+
+**Compute observability**
+- GPU metrics capture with dual-source monitoring (nvidia-smi + jobstats) (#319)
+- MIG detection, sacct time limit fallback (#324)
+- CPU metrics via jobstats integration (#324)
+
+**Model & data support**
+- Qwen 2.5 model support with refactored model-specific behavior (#277)
+- Base model evaluation with text_completion data format (#260)
+- Eval metadata flags: epoch, finetuned, source_model (#255)
+- Eval SLURM template and setup_inspect.py renderer (#326)
+- Balanced sampling flag for ACS data extraction (#278)
+- SUPPORTED_MODELS.md documenting all 7 supported models
+
+**Infrastructure**
+- claude.local.md validation with placeholder detection (#280)
+- Training step guard with dynamic 3x warmup threshold (#329)
+- tqdm_miniters config option replacing TQDM_MININTERVAL env var (#258)
+
+### Changed
+
+- Removed `base_recipe` from default experiment workflow — must be explicit if used (#332)
+- Removed cluster-specific GPU constraints from model configs (now cluster-agnostic) (#327)
+- Refactored README: extracted PREREQUISITES.md and WORKFLOW_GUIDE.md (#281)
+- Removed hardcoded user paths from design-experiment skill docs (#312)
+- Renamed C-ECE metric, comma-formatted sample sizes in reports
+- Defaulted 1B model to gpu80 allocation
+- Reduced SLURM CPU allocation to 1 per GPU for all models
+
+### Fixed
+
+- ECE metric handling of post-reduction float Score.value (#305)
+- nvidia-smi field parsing crash with edge case GPU output (#324)
+- pandas NA handling in parse_eval_metadata
+- Boolean normalization bug in setup_inspect (#326)
+- Recipe caching issue (#271)
+
+### Removed
+
+- `generate_all_plots()` and `load_experiment_logs()` (replaced by inspect-viz)
+- Mermaid diagrams from ARCHITECTURE.md and README (replaced by static diagrams)
+- Baseline separation from analysis reports (#297)
+- Old viz_examples scripts (replaced by inspect_viz_examples.ipynb)
+- CLEANUP_PLAN.md (capitalization cleanup complete)
+- Scaffold reproducibility testing tools (temporary)
+
 ## Out of Scope for Beta
 
 These are noted in CLAUDE.md as planned capabilities but are not blocking a beta release:
