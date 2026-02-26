@@ -6,5 +6,7 @@
 
 [Dependency Upgrade Checklists](https://github.com/niznik-dev/cruijff_kit/wiki/Dependency-Upgrade-Checklists)
 
+[Beta Readiness](https://github.com/niznik-dev/cruijff_kit/wiki/Beta-Readiness)
+
 [Agent Friendly Recommendations](https://github.com/niznik-dev/cruijff_kit/wiki/Agent-Friendly-Recommendations)
 
