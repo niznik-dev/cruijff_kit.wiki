@@ -21,8 +21,8 @@ Items from the 3/13 group discussion, organized by category.
 
 | # | Item | Description | Issue | Status |
 |---|------|-------------|-------|--------|
-| 1 | Tabular-to-book skill | Skill that converts tabular data to "book" (prose) format for LLM consumption | — | Not started |
-| 2 | Blog post with repeatable experiment | A blog post with a "chocolate bar guarantee" that walks through a complete cruijff_kit experiment readers can reproduce | — | Not started |
+| 1 | Tabular-to-book skill | Skill that converts tabular data to "book" (prose) format for LLM consumption | [#369](https://github.com/niznik-dev/cruijff_kit/issues/369) | Not started |
+| 2 | Blog post with repeatable experiment | A blog post with a "chocolate bar guarantee" that walks through a complete cruijff_kit experiment readers can reproduce | [#370](https://github.com/niznik-dev/cruijff_kit/issues/370) | Not started |
 
 ### Quality & Testing
 
@@ -30,15 +30,15 @@ Items from the 3/13 group discussion, organized by category.
 |---|------|-------------|-------|--------|
 | 3 | Skill output checkpoints | Define clear, verifiable output expectations for each skill so the workflow can be tested in stages rather than only end-to-end | [#362](https://github.com/niznik-dev/cruijff_kit/issues/362) | Not started |
 | 4 | Audit `run-experiment` skill | Review the run-experiment skill for correctness, edge cases, and documentation gaps | [#321](https://github.com/niznik-dev/cruijff_kit/issues/321) | Not started |
-| 5 | One simplification pass per skill | Go through each skill and remove at least one piece of unnecessary complexity (lowest hanging fruit) | — | Not started |
+| 5 | One simplification pass per skill | Go through each skill and remove at least one piece of unnecessary complexity (lowest hanging fruit) | [#371](https://github.com/niznik-dev/cruijff_kit/issues/371) | Not started |
 | 6 | Automate skill testing with Claude | Determine how to systematically test skills using Claude (web interface? cowork mode? CI?) | [#363](https://github.com/niznik-dev/cruijff_kit/issues/363) | Not started |
 
 ### Cleanup
 
 | # | Item | Description | Issue | Status |
 |---|------|-------------|-------|--------|
-| 7 | Refactor naming conventions | Standardize naming across the codebase (files, functions, config keys) | — | Not started |
-| 8 | Remove orphaned files | Find and remove any leftover files that are no longer referenced or needed | — | Not started |
+| 7 | Refactor naming conventions | Standardize naming across the codebase (files, functions, config keys) | [#372](https://github.com/niznik-dev/cruijff_kit/issues/372) | Not started |
+| 8 | Remove orphaned files | Find and remove any leftover files that are no longer referenced or needed | [#373](https://github.com/niznik-dev/cruijff_kit/issues/373) | Not started |
 
 ## Out of Scope for Beta
 
