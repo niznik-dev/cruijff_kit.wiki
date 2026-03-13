@@ -32,13 +32,15 @@ Items from the 3/13 group discussion, organized by category.
 | 4 | Audit `run-experiment` skill | Review the run-experiment skill for correctness, edge cases, and documentation gaps | [#321](https://github.com/niznik-dev/cruijff_kit/issues/321) | Not started |
 | 5 | One simplification pass per skill | Go through each skill and remove at least one piece of unnecessary complexity (lowest hanging fruit) | [#371](https://github.com/niznik-dev/cruijff_kit/issues/371) | Not started |
 | 6 | Automate skill testing with Claude | Determine how to systematically test skills using Claude (web interface? cowork mode? CI?) | [#363](https://github.com/niznik-dev/cruijff_kit/issues/363) | Not started |
+| 7 | Expand workflow tests | Add task-specific test tiers to broaden reproducibility test coverage | [#362](https://github.com/niznik-dev/cruijff_kit/issues/362) | Not started |
 
 ### Cleanup
 
 | # | Item | Description | Issue | Status |
 |---|------|-------------|-------|--------|
-| 7 | Refactor naming conventions | Standardize naming across the codebase (files, functions, config keys) | [#372](https://github.com/niznik-dev/cruijff_kit/issues/372) | Not started |
-| 8 | Remove orphaned files | Find and remove any leftover files that are no longer referenced or needed | [#373](https://github.com/niznik-dev/cruijff_kit/issues/373) | Not started |
+| 8 | Refactor naming conventions | Standardize naming across the codebase (files, functions, config keys) | [#372](https://github.com/niznik-dev/cruijff_kit/issues/372) | Not started |
+| 9 | Remove orphaned files | Find and remove any leftover files that are no longer referenced or needed | [#373](https://github.com/niznik-dev/cruijff_kit/issues/373) | Not started |
+| 10 | Contributors & acknowledgments in README | Add sections recognizing code contributors and people who provided helpful conversations | [#375](https://github.com/niznik-dev/cruijff_kit/issues/375) | Not started |
 
 ## Out of Scope for Beta
 
