@@ -4,6 +4,22 @@ Assessment of what cruijff_kit needs to move from alpha (v0.1.x) to beta (v0.2.0
 
 **Current status: solidly mid-alpha.** Core workflows are functional and battle-tested through real experiments. The gaps are mostly around developer experience and reproducibility guardrails, not functionality.
 
+## Discussion on 3-13-26
+
+- What commitments are we making to the user?
+  - Not committing to protecting sensitive data
+  - `experiment-summary.yaml` is scientifically, but not deterministically, reproducible
+- How have we tested/verified these commitments?
+- Have a skill that converts tabular data to "book" 📚 format
+- A blog with a chocolate bar 🍫 guarantee that also provides a `cruijff-kit` repeatable experiment
+- Refactoring the naming conventions
+- Audit `run-experiment` skill
+- Have clear "checkpoints" for each skill's output so we can check a portion of the workflow
+- Automate how to test with Claude (on the web? cowork?)
+- Make one pass through each skill and remove *something* (the lowest hanging fruit)
+- Remove any remaining orphaned files
+- *Not* doing `vllm` or `dspy` (grudgingly added a "not")
+
 ## What's Already Strong
 
 | Area | Notes |
