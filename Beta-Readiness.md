@@ -2,7 +2,7 @@
 
 Checklist for moving cruijff_kit from alpha to beta. Updated 2026-03-17.
 
-**Target date:** 2026-04-30
+**Target date:** 2026-04-30 ([Beta Release milestone](https://github.com/niznik-dev/cruijff_kit/milestone/5))
 
 **Current status:** v0.2.0 shipped 2026-03-11. Core workflows are functional and battle-tested. Remaining work is about commitments, polish, and testability.
 
