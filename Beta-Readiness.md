@@ -40,7 +40,7 @@ Items from the 3/13 group discussion, organized by category.
 |---|------|-------------|-------|--------|
 | 8 | Refactor naming conventions | Standardize naming across the codebase (files, functions, config keys) | [#372](https://github.com/niznik-dev/cruijff_kit/issues/372) | Not started |
 | 9 | Remove orphaned files | Find and remove any leftover files that are no longer referenced or needed | [#373](https://github.com/niznik-dev/cruijff_kit/issues/373) | Not started |
-| 10 | Contributors & acknowledgments in README | Add sections recognizing code contributors and people who provided helpful conversations | [#375](https://github.com/niznik-dev/cruijff_kit/issues/375) | Not started |
+| 10 | Contributors & acknowledgments in README | Add sections recognizing code contributors and people who provided helpful conversations | [#375](https://github.com/niznik-dev/cruijff_kit/issues/375) | Done ([PR #376](https://github.com/niznik-dev/cruijff_kit/pull/376)) |
 
 ## Out of Scope for Beta
 
