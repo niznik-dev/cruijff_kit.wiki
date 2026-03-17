@@ -1,6 +1,8 @@
 # Beta Readiness
 
-Checklist for moving cruijff_kit from alpha to beta. Updated 2026-03-13 based on group discussion.
+Checklist for moving cruijff_kit from alpha to beta. Updated 2026-03-17.
+
+**Target date:** 2026-04-30
 
 **Current status:** v0.2.0 shipped 2026-03-11. Core workflows are functional and battle-tested. Remaining work is about commitments, polish, and testability.
 
@@ -28,7 +30,7 @@ Items from the 3/13 group discussion, organized by category.
 
 | # | Item | Description | Issue | Status |
 |---|------|-------------|-------|--------|
-| 3 | Skill output checkpoints | Define clear, verifiable output expectations for each skill so the workflow can be tested in stages rather than only end-to-end | [#374](https://github.com/niznik-dev/cruijff_kit/issues/374) | Not started |
+| 3 | Skill output checkpoints | Define clear, verifiable output expectations for each skill so the workflow can be tested in stages rather than only end-to-end | [#374](https://github.com/niznik-dev/cruijff_kit/issues/374) | Done ([PR #377](https://github.com/niznik-dev/cruijff_kit/pull/377)) |
 | 4 | Audit `run-experiment` skill | Review the run-experiment skill for correctness, edge cases, and documentation gaps | [#321](https://github.com/niznik-dev/cruijff_kit/issues/321) | Not started |
 | 5 | One simplification pass per skill | Go through each skill and remove at least one piece of unnecessary complexity (lowest hanging fruit) | [#371](https://github.com/niznik-dev/cruijff_kit/issues/371) | Not started |
 | 6 | Automate skill testing with Claude | Determine how to systematically test skills using Claude (web interface? cowork mode? CI?) | [#363](https://github.com/niznik-dev/cruijff_kit/issues/363) | Not started |
