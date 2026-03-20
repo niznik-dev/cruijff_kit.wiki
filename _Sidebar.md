@@ -8,5 +8,7 @@
 
 [Beta Readiness](https://github.com/niznik-dev/cruijff_kit/wiki/Beta-Readiness)
 
+[CI and Nightly Workflows](https://github.com/niznik-dev/cruijff_kit/wiki/CI-and-Nightly-Workflows)
+
 [Agent Friendly Recommendations](https://github.com/niznik-dev/cruijff_kit/wiki/Agent-Friendly-Recommendations)
 
