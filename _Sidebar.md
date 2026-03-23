@@ -12,3 +12,5 @@
 
 [Agent Friendly Recommendations](https://github.com/niznik-dev/cruijff_kit/wiki/Agent-Friendly-Recommendations)
 
+[Validating Fine-Tuning](https://github.com/niznik-dev/cruijff_kit/wiki/Validating-Fine-Tuning)
+
