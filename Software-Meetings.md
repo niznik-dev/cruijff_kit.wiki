@@ -1,5 +1,6 @@
 ## 2026
 
+* [2026-03-24](https://github.com/niznik-dev/cruijff-kit/wiki/2026%E2%80%9003%E2%80%9024%E2%80%90SM)
 * [2026-03-16](https://github.com/niznik-dev/cruijff-kit/wiki/2026%E2%80%9003%E2%80%9016%E2%80%90SM)
 * [2026-02-23](https://github.com/niznik-dev/cruijff-kit/wiki/2026%E2%80%9002%E2%80%9023%E2%80%90SM)
 * [2026-02-09](https://github.com/niznik-dev/cruijff-kit/wiki/2026%E2%80%9002%E2%80%9009%E2%80%90SM)
