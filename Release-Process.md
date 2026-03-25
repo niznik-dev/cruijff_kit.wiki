@@ -13,3 +13,14 @@ Steps for creating a new cruijff_kit release. The `/check-release` skill walks t
 7. Create annotated tag: `git tag -a v<VERSION> -m "v<VERSION>"`
 8. Push commit and tag
 9. Create GitHub Release with changelog as release notes
+
+## Changelog Categories
+
+Within each top-level section (Added, Changed, Fixed, etc.), group entries under these sub-headings:
+
+- **Skills & Workflows**
+- **Evaluation & Metrics**
+- **Observability & Testing**
+- **Documentation & Data**
+
+Omit any sub-heading that has no entries for a given release.
