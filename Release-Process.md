@@ -4,14 +4,14 @@ Steps for creating a new cruijff_kit release. The `/check-release` skill walks t
 
 ## Checklist
 
-1. All PRs merged to main
-2. CI tests passing
-3. CHANGELOG.md updated (move items from [Unreleased] to new version)
+1. On `main` with a clean working tree and `git pull` current
+2. Review all open PRs — merge, defer, or close each before proceeding
+3. CI tests passing
 4. KNOWN_ISSUES.md current
-5. Update version in `pyproject.toml`
+5. Update CHANGELOG.md and version in `pyproject.toml`
 6. Commit changelog + version bump
 7. Create annotated tag: `git tag -a v<VERSION> -m "v<VERSION>"`
-8. Push commit and tag
+8. Push `main` and tag
 9. Create GitHub Release with changelog as release notes
 
 ## Changelog Categories
