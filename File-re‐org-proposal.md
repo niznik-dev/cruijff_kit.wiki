@@ -2,6 +2,7 @@ To discuss at a group meeting.
 
 This proposal is to take what is experiments and sanity checks and put it all in a new folder called projects.
 
+```
 projects/
   ├── bit_sequences/
   ├── capitalization/
@@ -11,6 +12,7 @@ projects/
   ├── general_evaluation_task_design.md
   └── inspect_task_general.py   
 Here's a proposed README for the projects folder.
+```
 
 # Projects                                                                                    
                                                                                                 
