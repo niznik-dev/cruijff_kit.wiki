@@ -11,8 +11,9 @@ projects/
   ├── synthetic_twins/
   ├── general_evaluation_task_design.md
   └── inspect_task_general.py   
-Here's a proposed README for the projects folder.
 ```
+
+Here's a proposed README for the projects folder.
 
 # Projects                                                                                    
                                                                                                 
