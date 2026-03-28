@@ -14,4 +14,4 @@
 
 [Validating Fine-Tuning](https://github.com/niznik-dev/cruijff_kit/wiki/Validating-Fine-Tuning)
 
-[File Structure Proposal]()
+[File Structure Proposal](https://github.com/niznik-dev/cruijff_kit/wiki/File-re%E2%80%90org-proposal)
