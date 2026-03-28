@@ -1,5 +1,7 @@
 To discuss at a group meeting.
 
+This proposal is to take what is experiments and sanity checks and put it all in a new folder called projects.
+
 Here's a proposed README for the projects folder.
 
 # Projects                                                                                    
