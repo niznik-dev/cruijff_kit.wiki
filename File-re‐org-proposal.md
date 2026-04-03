@@ -15,7 +15,8 @@ projects/
 
 This would also get rid of two places for output
 - Sanity check: /scratch/gpfs/MSALGANIK/mjs3/ck-sanity-checks/{name}/                                           
-- Research experiment: /scratch/gpfs/MSALGANIK/mjs3/ck-experiments/{name}/  
+- Research experiment: /scratch/gpfs/MSALGANIK/mjs3/ck-experiments/{name}/
+- Move all data into an project  
 
 Proposal for output:
 /scratch/gpfs/MSALGANIK/mjs3/cruijff_kit/projects/{project name}/{experiment name}
