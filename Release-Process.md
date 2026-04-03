@@ -17,6 +17,18 @@ Steps for creating a new cruijff_kit release. The `/check-release` skill walks t
 11. Push tag: `git push origin v<VERSION>`
 12. Create GitHub Release with changelog as release notes
 
+## Versioning
+
+cruijff_kit uses `MAJOR.MINOR.PATCH` versioning, loosely inspired by [semver](https://semver.org/) but adapted for a pre-1.0 research project:
+
+| Level | When to bump | Examples |
+|-------|-------------|----------|
+| **PATCH** | Default for all releases. New skills, bug fixes, docs, CI improvements, refactors — anything that doesn't break existing workflows. | 0.2.0 → 0.2.1 |
+| **MINOR** | Significant milestones worth announcing — major new capabilities, architectural shifts, or changes that would warrant a blog post or email to collaborators. | 0.2.x → 0.3.0 |
+| **MAJOR** | Breaking changes to user-facing interfaces (config formats, CLI arguments, Python API). Not expected before 1.0. | 0.x → 1.0.0 |
+
+The default is always a **patch** bump. When in doubt, it's a patch.
+
 ## Tags
 
 Tag messages should be minimal — just `"vX.Y.Z"`. All release notes go on the GitHub Release page, which is the canonical place for release documentation. This avoids maintaining notes in two places.
