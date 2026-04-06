@@ -115,3 +115,71 @@ Skills that reference `experiments/` or `sanity_checks/` paths will need updatin
 1. **Output directory structure on scratch.** Matt proposes `projects/{project}/{experiment}`. Does `ck-outputs/` also fold in, or stay separate for large checkpoint storage?
 2. **Data location.** Matt proposes moving data into projects. The current `data/green/yellow/red/` tiered access system would need to be reconciled. Alternatively, data stays centralized.
 3. **Migration.** Rename in place, or create new structure and move incrementally?
+
+---
+
+## Addendum: Deep Analysis
+
+*Mattie + Claude + Bram, 2026-04-06*
+
+### The merge: yes, do it
+
+Both types use identical YAML schemas, scaffold agents, and run/analyze/archive pipelines. The only consequence of the "sanity check or experiment?" question in `param_selection.md` is a path prefix. Meanwhile, `parity_calibration` has 20 subdirectories in `ck-sanity-checks/` and count_digits produced novel OOD findings. The category line is artificial.
+
+> **🦀 Bram says:** *"Two buckets for the same shape of thing is how you get archaeologists arguing about which bucket the weird ones belong in. Parity with twenty subdirectories isn't a sanity check — it's a dissertation chapter that's embarrassed about its origins. Merge them. The category line is already costing you a branching question in every skill for zero functional payoff."*
+
+### ck-outputs: keep separate
+
+| Factor | Merged | Separate |
+|--------|--------|----------|
+| Checkpoint size | GBs mixed with KB configs | Clean lifecycle separation |
+| Archive script | Selective delete within mixed tree | Copy one tree, delete another |
+| Disk quota | Can't target subtree | Easy per-directory policies |
+
+Both types already write to `ck-outputs/` today — it's already unified.
+
+> **🦀 Bram says:** *"Checkpoints are hot garbage — literally. They're large and you throw them away. Configs are small and you keep them. The archive script has a clean mental model right now: copy this tree, delete that tree. You merge them and now it has to do archaeology inside a mixed directory, figuring out which subdirectories are keepers and which are landfill. Don't make your tooling that fragile over an aesthetics call."*
+
+### Data: keep centralized
+
+Matt proposed moving data into projects. We recommend against it, but not because of the three-tier system — that never worked. The `data/red/yellow/green/` tiers were aspirational structure, never enforced. No sensitive data was ever placed under real conditions.
+
+Data stays centralized for a simpler reason: **datasets are shared.** 30+ ACS files, 15+ parity datasets, 20+ word lists — all used across multiple experiments. Duplication wastes space; symlinks break archiving. Projects can include a `data/README.md` pointing to canonical locations.
+
+> **🦀 Bram says:** *"The tier system never caught a single fish. Nice dock, no boats. Keep data centralized because it's shared — not because of a governance system that never governed anything. And if you want real data access policy someday, design it from scratch with actual enforcement. A 'KEEP OUT' sign on an unlocked shed is not a vault."*
+
+### Migration plan
+
+**Phase 1 (single PR):**
+- `git mv experiments projects` + move `sanity_checks/` contents into `projects/`
+- Update ~20 skill/doc/template files
+- `claude.local.md.template` gets one `ck-projects/` path instead of two
+- Shared utilities (`inspect_task_general.py`, `general_evaluation_task_design.md`) stay at `projects/` root
+
+**Phase 2 (user action after merge):**
+- Each user creates `ck-projects/` on scratch and updates their `claude.local.md`
+
+Old experiments stay where they are — their internal paths are hardcoded in YAML, SLURM logs, and WandB. They'll naturally empty as old work is archived.
+
+> **🦀 Bram says:** *"One PR is fine — it's docs and skill files, not compiled code. But be crisp about old experiments: they stay where they are. You can't retroactively rename paths inside experiment_summary.yaml, SLURM logs, and WandB runs. Those are historical records with hardcoded references to the old names. Let them age in place and archive them when you're done. The tide doesn't care about your naming convention."*
+
+### Scope (~20 files)
+
+| Category | Files | Change |
+|----------|-------|--------|
+| Skill logic | `param_selection.md`, `experiment_generation.md`, design `SKILL.md` | Remove experiment-type branching |
+| Scaffold agents | `scaffold-torchtune.md`, `scaffold-inspect.md` | Update paths |
+| Other skills | archive, analyze, run `SKILL.md` + `logging.md` | Update paths |
+| Workflow tests | 3x `workflow_test*.yaml` | Remove `type: sanity_check` |
+| Templates | `claude.local.md.template`, `claude.local.md.della` | Two paths instead of three |
+| Docs | `ARCHITECTURE.md`, `ARTIFACT_LOCATIONS.md`, `CLAUDE.md`, `PR_CHECKLIST.md` | Path refs |
+| Python | `setup_finetune.py` (help text), `test_archive_experiment.py` (fixtures) | Minor |
+| Repo | `git mv experiments projects`, move sanity_checks contents | Mechanical |
+
+**Unchanged:** experiment_summary.yaml schema, skill pipeline, torchtune/inspect-ai invocation.
+
+> **🦀 Bram says:** *"Honestly, the skill simplification is worth more than the directory rename itself. Removing the 'is this a sanity check?' question, collapsing the path conditional, killing the `type: sanity_check` field in workflow tests — that's where the real cognitive load reduction lives. Every branch you remove from a skill is a branch you can't get wrong. Don't forget the shared utilities either — `inspect_task_general.py` and `general_evaluation_task_design.md` aren't a project. They need a clear home at `projects/` root, not to become orphans."*
+
+### Priority
+
+**Beta blocker** for 2026-04-30.
