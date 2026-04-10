@@ -1,6 +1,6 @@
 # Beta Readiness
 
-Checklist for moving cruijff_kit from alpha to beta. Updated 2026-03-20.
+Checklist for moving cruijff_kit from alpha to beta. Updated 2026-04-10.
 
 **Target date:** 2026-04-30 ([Beta Release milestone](https://github.com/niznik-dev/cruijff_kit/milestone/5))
 
@@ -23,8 +23,8 @@ Items from the 3/13 group discussion, organized by category.
 
 | # | Item | Description | Issue | Status |
 |---|------|-------------|-------|--------|
-| 1 | Tabular-to-book skill | Skill that converts tabular data to "book" (prose) format for LLM consumption | [#369](https://github.com/niznik-dev/cruijff_kit/issues/369) | Not started |
-| 2 | Blog post with repeatable experiment | A blog post with a "chocolate bar guarantee" that walks through a complete cruijff_kit experiment readers can reproduce | [#370](https://github.com/niznik-dev/cruijff_kit/issues/370) | Not started |
+| 1 | Tabular-to-book skill | Skill that converts tabular data to "book" (prose) format for LLM consumption | [#369](https://github.com/niznik-dev/cruijff_kit/issues/369) | In progress ([PR #414](https://github.com/niznik-dev/cruijff_kit/pull/414)) |
+| 2 | Blog post with repeatable experiment | A blog post with a "chocolate bar guarantee" that walks through a complete cruijff_kit experiment readers can reproduce | [#370](https://github.com/niznik-dev/cruijff_kit/issues/370) | In progress (brainstorming candidate tasks) |
 
 ### Quality & Testing
 
@@ -43,6 +43,7 @@ Items from the 3/13 group discussion, organized by category.
 | 8 | Refactor naming conventions | Standardize naming across the codebase (files, functions, config keys) | [#372](https://github.com/niznik-dev/cruijff_kit/issues/372) | Not started |
 | 9 | Remove orphaned files | Find and remove any leftover files that are no longer referenced or needed | [#373](https://github.com/niznik-dev/cruijff_kit/issues/373) | Done ([PR #397](https://github.com/niznik-dev/cruijff_kit/pull/397)) |
 | 10 | Contributors & acknowledgments in README | Add sections recognizing code contributors and people who provided helpful conversations | [#375](https://github.com/niznik-dev/cruijff_kit/issues/375) | Done ([PR #376](https://github.com/niznik-dev/cruijff_kit/pull/376)) |
+| 11 | Folder reorganization | Consolidate `experiments/` + `sanity_checks/` → `projects/`. Unify output dirs on scratch. See [File re-org proposal](File-re‐org-proposal) for full analysis and migration plan. | TBD | Not started |
 
 ## Out of Scope for Beta
 
