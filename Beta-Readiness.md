@@ -1,6 +1,6 @@
 # Beta Readiness
 
-Checklist for moving cruijff_kit from alpha to beta. Updated 2026-04-10.
+Checklist for moving cruijff_kit from alpha to beta. Updated 2026-04-10 (added #417).
 
 **Target date:** 2026-04-30 ([Beta Release milestone](https://github.com/niznik-dev/cruijff_kit/milestone/5))
 
@@ -35,6 +35,7 @@ Items from the 3/13 group discussion, organized by category.
 | 5 | One simplification pass per skill | Go through each skill and remove at least one piece of unnecessary complexity (lowest hanging fruit) | [#371](https://github.com/niznik-dev/cruijff_kit/issues/371) | Not started |
 | 6 | Automate skill testing with Claude | Determine how to systematically test skills using Claude (web interface? cowork mode? CI?) | [#363](https://github.com/niznik-dev/cruijff_kit/issues/363) | Not started |
 | 7 | Expand workflow tests | Add task-specific test tiers to broaden reproducibility test coverage | [#362](https://github.com/niznik-dev/cruijff_kit/issues/362) | Not started |
+| 12 | Seed plumbing to torchtune configs | Pipe `seed` from `experiment_summary.yaml` through `setup_finetune.py` into generated `finetune.yaml` so per-run seeds actually take effect (currently hardcoded to 1234) | [#417](https://github.com/niznik-dev/cruijff_kit/issues/417) | Not started |
 
 ### Cleanup
 
