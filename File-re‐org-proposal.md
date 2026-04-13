@@ -21,6 +21,11 @@ This would also get rid of two places for output
 Proposal for output:
 /scratch/gpfs/MSALGANIK/mjs3/cruijff_kit/projects/{project name}/{experiment name}
 
+TODO:
+- [] find home for general_evaluation_task_design.md and inspect_task_general.py. These are not projects.
+- [] figure out how to divide between things in GitHub and not in GitHub.  
+
+
 
 Here's a proposed README for the projects folder.
 
