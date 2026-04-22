@@ -1,10 +1,12 @@
 # Beta Readiness
 
-Checklist for moving cruijff_kit from alpha to beta. Updated 2026-04-10 (added #417).
+Checklist for the next cruijff_kit release. Updated 2026-04-22 (added #437, reframed scope as v0.3).
 
 **Target date:** 2026-04-30 ([Beta Release milestone](https://github.com/niznik-dev/cruijff_kit/milestone/5))
 
-**Current status:** v0.2.0 shipped 2026-03-11. Core workflows are functional and battle-tested. Remaining work is about commitments, polish, and testability.
+**Naming note:** Originally framed as an alpha → beta promotion. Scope has grown to reflect a substantive v0.3 release more than a beta label change. Title and milestone name are preserved for link stability, but the work below is being planned as v0.3.
+
+**Current status:** v0.2.0 shipped 2026-03-11. Core workflows are functional and battle-tested. Remaining work is about commitments, polish, testability, and directory-structure cleanup for future research.
 
 ## Guiding Questions
 
@@ -44,7 +46,7 @@ Items from the 3/13 group discussion, organized by category.
 | 8 | Refactor naming conventions | Standardize naming across the codebase (files, functions, config keys) | [#372](https://github.com/niznik-dev/cruijff_kit/issues/372) | Not started |
 | 9 | Remove orphaned files | Find and remove any leftover files that are no longer referenced or needed | [#373](https://github.com/niznik-dev/cruijff_kit/issues/373) | Done ([PR #397](https://github.com/niznik-dev/cruijff_kit/pull/397)) |
 | 10 | Contributors & acknowledgments in README | Add sections recognizing code contributors and people who provided helpful conversations | [#375](https://github.com/niznik-dev/cruijff_kit/issues/375) | Done ([PR #376](https://github.com/niznik-dev/cruijff_kit/pull/376)) |
-| 11 | Folder reorganization | Consolidate `experiments/` + `sanity_checks/` → `projects/`. Unify output dirs on scratch. See [File re-org proposal](File-re‐org-proposal) for full analysis and migration plan. | TBD | Not started |
+| 11 | Folder reorganization | Introduce `projects/` as home for new research work. Clean break — no migration of legacy `experiments/`/`sanity_checks/`; skills target `projects/` exclusively. See [File re-org proposal](File-re‐org-proposal) for analysis. | [#437](https://github.com/niznik-dev/cruijff_kit/issues/437) | Not started |
 
 ## Out of Scope for Beta
 
