@@ -188,3 +188,91 @@ Old experiments stay where they are — their internal paths are hardcoded in YA
 ### Priority
 
 **Beta blocker** for 2026-04-30.
+
+---
+
+## Status: Ready for Review/Merge (2026-04-29)
+
+*Mattie + Claude*
+
+The reorg landed on branch `437-folder-reorg` (PR [#441](https://github.com/niznik-dev/cruijff_kit/pull/441)). The high-level goal — collapse experiments + sanity_checks into a single `projects/` model and simplify the skill pipeline — was achieved. Several decisions evolved during execution and diverged from the original proposal and the 2026-04-06 deep analysis. This section captures what actually shipped.
+
+### Executive summary — strong deviations from the original ideas
+
+1. **No bulk `git mv` of legacy directories.** The deep-analysis migration plan called for `git mv experiments projects` plus moving `sanity_checks/` contents. **Final decision: leave `experiments/` and `sanity_checks/` in place; only NEW work goes under `projects/`.** Existing experiment_summary.yaml files, SLURM logs, and WandB runs all hold hardcoded references to the old paths and can't be retroactively renamed without breaking those records. Skills target `projects/` exclusively for new work — no backward-compat shims for the legacy paths. Old work ages in place.
+
+2. **`ck-outputs/` was folded INTO `ck-projects/`, not kept separate.** Bram's deep-analysis recommendation was to preserve a separate `ck-outputs/` top-level for clean checkpoint-lifecycle separation ("don't make your tooling that fragile over an aesthetics call"). **Final decision: outputs are nested INSIDE the experiment dir.** Specifically, training artifacts live at `ck-projects/{project}/{experiment}/{run}/artifacts/` (e.g. `ck-projects/model_organism/parity...2026-04-29/Llama...rank8/artifacts`), not in a sibling tree. Trade-offs: `archive-experiment` glob-walks `*/artifacts/` instead of doing tree-copy + tree-delete on a dedicated outputs tree. Wins: a run is genuinely self-contained — `cp -r {run}/ elsewhere/` packages everything; no string-prefix convention; top-level entry count is N+4 instead of 2N+4 for an N-run experiment.
+
+3. **Run directories are now fully self-contained (artifacts/ refactor, 2026-04-29).** Late addition, beyond the original proposal's scope. The intermediate (post-#441 but pre-this-session) structure had `ck-out-{run_name}/` as a *sibling* of `{run_name}/`, paired by string prefix — same problem the original proposal solved at the experiment level, just shifted one layer down. **Final decision: each run owns its configs, `eval/`, AND `artifacts/` as nested subdirs.** No more `ck-out-` prefix anywhere. See PR #441 commits `41d4c85`, `13d6c5f`, `750ef3b`.
+
+4. **Source code went flat under `src/`.** Original proposal didn't address source layout. Implementation chose a flat `src/` with subpackages (`tools/`, `tabular_to_text_gen/`, `utils/`, `scorers/`) — no nested `cruijff_kit/` Python-package layer. The `cruijff_kit` import name still works via packaging but the on-disk shape is flat.
+
+5. **`synthetic_twins` and `inspect_task_general` retired.** Original proposal listed `synthetic_twins/` as a candidate project and named `inspect_task_general.py` as a shared utility needing a permanent home. Neither survived — synthetic_twins is no longer maintained, and per-blueprint inspect tasks replaced the general one (no shared inspect task at the `projects/` root after all).
+
+6. **`projects/` is *additive*, not a rename.** Original wiki language ("take what is experiments and sanity checks and put it all in a new folder called projects") read as a rename. The final form treats `projects/` as a fresh additive home, populated as new work starts.
+
+### Final repo layout
+
+```
+cruijff_kit/
+├── .claude/                      # skills + agents (primary skill workflow)
+├── assets/                       # repo assets (logos, etc.)
+├── blueprints/                   # post-reorg home for research project (blueprints)
+│   ├── capitalization/
+│   ├── folktexts/
+│   └── model_organism/
+├── docs/                         # consolidated, mostly out of repo root
+├── src/                          # flat — no nested cruijff_kit/ dir
+│   ├── tabular_to_text_gen/      #   Sarah's tabular-to-text pipeline
+│   ├── tools/                    #   torchtune, inspect, experiment scripts
+│   └── utils/
+└── tests/
+```
+
+### Final scratch layout (per-experiment)
+
+```
+{ck_data_dir}/                                   # input datasets (centralized — Bram was right,
+                                                 #   tier system retired but data still shared)
+
+{ck_projects_dir}/                               # NEW unified scratch root
+  └── {project}/                                 # e.g. model_organism, capitalization
+      └── {experiment_name}/                     # one experiment dir
+          ├── experiment_summary.yaml
+          ├── {generated_dataset}.json           # when data_generation block is present
+          ├── logs/                              # skill pipeline logs (design, scaffold, run, ...)
+          ├── {run_name}/                        # SELF-CONTAINED RUN
+          │   ├── setup_finetune.yaml
+          │   ├── finetune.yaml
+          │   ├── finetune.slurm
+          │   ├── eval/
+          │   │   ├── eval_config_epoch{N}.yaml
+          │   │   ├── {task}_epoch{N}.slurm
+          │   │   └── logs/*.eval                # inspect-ai results
+          │   └── artifacts/
+          │       ├── slurm-*.out                # training stdout
+          │       ├── gpu_metrics.csv            # training-time nvidia-smi
+          │       ├── torchtune_config.yaml
+          │       ├── logs/wandb/
+          │       └── epoch_{N}/                 # checkpoints + eval-time gpu_metrics + eval slurm.out
+          └── analysis/                          # cross-run reports, plots, compute metrics
+```
+
+### What's still open after #441
+
+- **#442** — yaml dedup of `experiment.directory` and `output.base_directory` (currently both hold the same string)
+- **#443** — rename internal Python vars/CLI flags to match `artifacts/` folder name (pure cosmetic, deferred)
+- **scaffold-torchtune silently disables `validation_during_training`** — observed during the first post-refactor run (`parity_k10_rank8_vs_64_2026-04-29`); root cause unknown, workaround in place. Tracked in personal NEXT.md.
+
+### What didn't change (worth re-stating)
+
+- `experiment_summary.yaml` schema (still the single source of truth for an experiment plan)
+- The skill pipeline shape: `design → scaffold → run → summarize → analyze → archive`
+- How torchtune and inspect-ai are invoked
+- Centralized data location
+
+### Verification
+
+The first end-to-end test of the artifacts/ refactor was `parity_k10_rank8_vs_64_2026-04-29` (model_organism, bits parity, k=10, 1B model, rank 8 vs rank 64). All 4 paths verified live: training writes to `{run}/artifacts/`, eval finds checkpoints at `{run}/artifacts/epoch_N`, GPU metrics land in the right place, archive script paths consistent. Two minor scaffold-agent issues caught and fixed mid-run; one CI miss (integration-test caller of `setup_finetune.py`) caught and fixed.
+
+—MxC
