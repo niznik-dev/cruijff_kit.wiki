@@ -6,7 +6,7 @@
 
 [Dependency Upgrade Checklists](https://github.com/niznik-dev/cruijff_kit/wiki/Dependency-Upgrade-Checklists)
 
-[Beta Readiness](https://github.com/niznik-dev/cruijff_kit/wiki/Beta-Readiness)
+[Milestone 0.3](https://github.com/niznik-dev/cruijff_kit/wiki/Milestone-0.3)
 
 [CI and Nightly Workflows](https://github.com/niznik-dev/cruijff_kit/wiki/CI-and-Nightly-Workflows)
 
