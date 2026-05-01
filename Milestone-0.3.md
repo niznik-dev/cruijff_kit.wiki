@@ -31,11 +31,11 @@ Items from the 3/13 group discussion, organized by category.
 | # | Item | Description | Issue | Status |
 |---|------|-------------|-------|--------|
 | 3 | Skill output checkpoints | Define clear, verifiable output expectations for each skill so the workflow can be tested in stages rather than only end-to-end | [#374](https://github.com/niznik-dev/cruijff_kit/issues/374) | Done ([PR #377](https://github.com/niznik-dev/cruijff_kit/pull/377)) |
-| 4 | Audit `run-experiment` skill | Review the run-experiment skill for correctness, edge cases, and documentation gaps | [#321](https://github.com/niznik-dev/cruijff_kit/issues/321) | Not started |
+| 4 | Restructure `workflows/` directory in run-experiment | Decide between deleting `.claude/skills/run-experiment/workflows/` (the modular `optimizers/torchtune/` and `evaluators/inspect/` files supersede it) or keeping thin wrapper summaries | [#321](https://github.com/niznik-dev/cruijff_kit/issues/321) | Not started |
 | 5 | One simplification pass per skill | Go through each skill and remove at least one piece of unnecessary complexity (lowest hanging fruit) | [#371](https://github.com/niznik-dev/cruijff_kit/issues/371) | Not started |
-| 6 | Automate skill testing with Claude | Determine how to systematically test skills using Claude (web interface? cowork mode? CI?) | [#363](https://github.com/niznik-dev/cruijff_kit/issues/363) | Not started |
-| 7 | Expand workflow tests | Add task-specific test tiers to broaden reproducibility test coverage | [#362](https://github.com/niznik-dev/cruijff_kit/issues/362) | Not started |
-| 12 | Seed plumbing to torchtune configs | Pipe `seed` from `experiment_summary.yaml` through `setup_finetune.py` into generated `finetune.yaml` so per-run seeds actually take effect (currently hardcoded to 1234) | [#417](https://github.com/niznik-dev/cruijff_kit/issues/417) | Not started |
+| 6 | Daily workflow test runs with tracking log | End-of-day practice: run a workflow test variant and log the result in a structured file; lightweight regression detection until a self-hosted CI runner exists | [#363](https://github.com/niznik-dev/cruijff_kit/issues/363) | Not started |
+| 7 | Expand workflow tests with task-specific tiers | Add an ACS Income tier (`workflow_test_acs_income.yaml`) to complement the three capitalization-only specs, so the workflow is validated against a real-world task type | [#362](https://github.com/niznik-dev/cruijff_kit/issues/362) | Not started |
+| 12 | Seed plumbing to torchtune configs | Pipe `seed` from `experiment_summary.yaml` through `setup_finetune.py` into generated `finetune.yaml` so per-run seeds actually take effect | [#417](https://github.com/niznik-dev/cruijff_kit/issues/417) | Done ([PR #427](https://github.com/niznik-dev/cruijff_kit/pull/427), shipped in v0.2.2) |
 
 ### Cleanup
 
