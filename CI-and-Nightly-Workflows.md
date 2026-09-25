@@ -1,5 +1,16 @@
 # CI and Nightly Workflows
 
+> **📦 Archived — September 2026.** The setup below is described as it ran while the project was
+> active. As of the archive:
+>
+> - All four scheduled workflows (Nightly Tests, GPU Smoke Test, Nightly Torchtune, Nightly Inspect)
+>   have their cron set to `0 6 29 2 *` — they fire on leap days only, which is to say never in practice.
+> - The self-hosted `della-cruijff-gpu` runner has been decommissioned, so the three GPU workflows
+>   cannot run at all, even on manual dispatch.
+> - The README coverage badge is frozen at 89%.
+> - Dependabot's `open-pull-requests-limit` is 0, so no more dependency-update PRs.
+> - PR Tests still gates any pull request that is opened, but PRs will not be actioned.
+
 ## Overview
 
 cruijff_kit uses GitHub Actions for continuous integration and nightly health checks. Workflows fall into three categories: PR gates, post-merge reporting, and nightly canaries.
